@@ -22,12 +22,14 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 
 import com.vaadin.flow.component.dependency.NpmPackage;
 import com.vaadin.flow.component.page.AppShellConfigurator;
+import com.vaadin.flow.component.page.Push;
 import com.vaadin.flow.server.PWA;
 import com.vaadin.flow.theme.Theme;
 
 /**
  * PetClinic Spring Boot Application.
  */
+@Push
 @SpringBootApplication
 @Theme("petclinic")
 @PWA(name = "Pet Clinic", shortName = "Pet Clinic", offlineResources = { "icons/icon.png" })

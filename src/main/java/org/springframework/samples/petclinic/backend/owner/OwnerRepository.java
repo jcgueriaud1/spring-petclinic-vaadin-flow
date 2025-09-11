@@ -13,6 +13,8 @@
  */
 package org.springframework.samples.petclinic.backend.owner;
 
+import java.util.Optional;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
@@ -35,7 +37,7 @@ public interface OwnerRepository extends Repository<Owner, Integer> {
     /**
      * Retrieve {@link Owner}s from the data store by last name, returning all owners whose last
      * name <i>starts</i> with the given name.
-     * 
+     *
      * @param lastName Value to search for
      * @return a Collection of matching {@link Owner}s (or an empty Collection if none found)
      */
@@ -47,7 +49,7 @@ public interface OwnerRepository extends Repository<Owner, Integer> {
     /**
      * Retrieve {@link Owner}s from the data store by last name, returning total count of owners
      * whose last name <i>starts</i> with the given name.
-     * 
+     *
      * @param lastName Value to search for
      * @return count of matching {@link Owner}s
      */
@@ -58,7 +60,7 @@ public interface OwnerRepository extends Repository<Owner, Integer> {
 
     /**
      * Retrieve an {@link Owner} from the data store by id.
-     * 
+     *
      * @param id the id to search for
      * @return the {@link Owner} if found
      */
@@ -66,12 +68,22 @@ public interface OwnerRepository extends Repository<Owner, Integer> {
     @Transactional(readOnly = true)
     Owner findById(@Param("id") Integer id);
 
+	/**
+	 * Retrieve an {@link Owner} from the data store by id.
+	 *
+	 * @param id the id to search for
+	 * @return the {@link Owner} if found
+	 */
+	@Query("SELECT owner FROM Owner owner left join fetch owner.pets WHERE owner.id =:id")
+	@Transactional(readOnly = true)
+	Optional<Owner> getById(@Param("id") Integer id);
+
     /**
      * Save an {@link Owner} to the data store, either inserting or updating it.
-     * 
+     *
      * @param owner the {@link Owner} to save
      */
-    void save(Owner owner);
+	Owner save(Owner owner);
 
     /**
      * Returnes all the owners from data store
